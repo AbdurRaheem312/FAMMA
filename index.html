@@ -1,0 +1,185 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Famma 💛</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #333;
+    text-align: center;
+    transition: 0.5s;
+}
+
+/* DARK MODE */
+.dark {
+    background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+    color: white;
+}
+
+h1 {
+    margin-top: 40px;
+    font-size: 2.8em;
+    animation: fadeIn 2s ease;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    animation: float 4s infinite ease-in-out;
+}
+
+.dark .card {
+    background: rgba(255,255,255,0.1);
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.comfort-btn {
+    background: #ff6a88;
+    color: white;
+}
+
+.fun-btn {
+    background: #6a11cb;
+    color: white;
+}
+
+.toggle-btn {
+    background: black;
+    color: white;
+}
+
+.message {
+    font-size: 1.4em;
+    margin-top: 20px;
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(0); opacity: 1;}
+    to {transform: translateY(-100vh); opacity: 0;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="typing"></h1>
+
+<div class="card">
+    <p>
+        Famma… 💛 I know things might feel heavy right now.  
+        But you’re not alone. You matter more than you realize.
+    </p>
+</div>
+
+<div class="card">
+    <p>
+        It’s okay to have bad days.  
+        Even the strongest people need time to breathe.
+    </p>
+</div>
+
+<div class="card">
+    <p>
+        Take it slow… one step at a time.  
+        I’m here for you, always 💫
+    </p>
+</div>
+
+<button class="comfort-btn" onclick="showMessage()">Send Virtual Hug 🤗</button>
+<button class="fun-btn" onclick="funButton()">DEPRESSION KI MKC 😤</button>
+<button class="toggle-btn" onclick="toggleDark()">🌙 Toggle Mode</button>
+
+<div id="msg" class="message">Famma, you are important. Never forget that 💖</div>
+<div id="fun" class="message">Ayaan ki bhi MKC 😜 (stay strong tho 💛)</div>
+
+<script>
+// Typing effect
+let text = "Hey Famma… You Matter 💛";
+let i = 0;
+function type() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 80);
+    }
+}
+type();
+
+// Show messages
+function showMessage() {
+    document.getElementById("msg").style.display = "block";
+}
+
+function funButton() {
+    document.getElementById("fun").style.display = "block";
+}
+
+// Dark mode
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+// Floating hearts
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
+```
